@@ -1,0 +1,45 @@
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+ml-worker/__pycache__/
+ml-worker/.pytest_cache/
+ml-worker/.mypy_cache/
+.venv/
+*.pyc
+*.pyo
+*.log
+.DS_Store
+
+# Environment
+.env
+
+# Temporary files
+tmp-*.json
+tmp-*.txt
+test_*.txt
+test_*.json
+test_*.py
+testpdf/
+tmp-upload/
+dataset/
+downloaded_ids.txt
+test_result*.txt
+test_gemma_result.json
+test_fix.py
+test_fixed*.json
+evaluation_report*.json
+*.eval
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+.cache/
+.claude/

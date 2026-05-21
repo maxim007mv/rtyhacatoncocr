@@ -1,0 +1,339 @@
+[
+  {
+    "file": "c:\\Users\\Maxim\\Desktop\\rtyhacaton\\dataset\\raw\\114351550722400_Платежное поручение № 788 от 10.10.2024.pdf",
+    "result": {
+      "file": "dataset\\raw\\114351550722400_Платежное поручение № 788 от 10.10.2024.pdf",
+      "document_type": "other",
+      "invoice_number": "788",
+      "invoice_date": "2024-10-10",
+      "contract_number": "№ 0116100000424000027",
+      "contract_date": "2024-06-05",
+      "supplier_name": "ООО \"КОМПЬЮТЕРНЫЕ ТЕХНОЛОГИИ\"",
+      "buyer_name": "УФК по Республике Саха (Якутия) (Управление Федеральной службы судебных приставов по Республике Саха (Якутия))",
+      "currency": "RUB",
+      "subtotal": 21879.8,
+      "tax": 0.0,
+      "total": 21879.8,
+      "line_items_count": 1,
+      "line_items_preview": [
+        {
+          "description": "ГКNo0116100000424000027 от 05.06.24г. УПД 346 от 17.07.24г. Сумма 21879-80 Без налога (НДС)",
+          "quantity": 1.0,
+          "unit": "шт",
+          "unit_price": 21879.8,
+          "line_total": 21879.8
+        }
+      ],
+      "math_conflicts": [],
+      "requires_review": false,
+      "coverage_score": 7,
+      "core_fields_complete": false,
+      "minimum_required_complete": true,
+      "minimum_field_ratio": 1.0,
+      "service_metadata": {
+        "status": "DONE",
+        "errors": [],
+        "confidence_score": 0.99,
+        "suspicious": false,
+        "suspicious_reasons": [],
+        "missing_required_fields": []
+      },
+      "minimum_required_fields": {
+        "document": {
+          "document_type": "other",
+          "document_number": "788",
+          "document_date": "2024-10-10"
+        },
+        "supplier": {
+          "name": "ООО \"КОМПЬЮТЕРНЫЕ ТЕХНОЛОГИИ\"",
+          "inn": "3123141134",
+          "kpp": "312301001"
+        },
+        "buyer": {
+          "name": "УФК по Республике Саха (Якутия) (Управление Федеральной службы судебных приставов по Республике Саха (Якутия))",
+          "inn": "1435155072",
+          "kpp": "143501001"
+        },
+        "finance": {
+          "subtotal": "21879.80",
+          "tax": "0.00",
+          "total": "21879.80"
+        }
+      }
+    },
+    "raw_head": "10.10.2024 10.10.2024 0401060\nПоступ. в банк плат. Списано со сч. плат.\nПЛАТЕЖНОЕ ПОРУЧЕНИЕ № 788 10.10.2024\nДата Вид платежа\nСумма Двадцать одна тысяча восемьсот семьдесят девять рублей 80 копеек\nпрописью\nИНН 3123141134 КПП 312301001 Сумма 21879-80\nООО \"КОМПЬЮТЕРНЫЕ ТЕХНОЛОГИИ\"\nСч. № 40702810302500072691\nПлательщик\nООО \"Банк Точка\" г Москва БИК 044525104\nСч. № 30101810745374525104\nБанк плательщика\nОТДЕЛЕНИЕ-НБ РЕСПУБЛИКА САХА (ЯКУТИЯ) БАНКА БИК 019805001\nРОССИИ//УФК по Республике Саха (Якутия) г Якутск Сч. № 40102810345370000085\nБанк получателя\nИНН 1435155072 КПП 143501001 Сч. № 03211643000000011600\nУФК по Республике Саха (Якутия) (Управление Федеральной\nслужбы судебных приставов по Республике Саха (Якутия)) л/с\n03161785080 Вид 01 Срок плат.\nоп.\nНаз.пл. Очер. 5\nплат.\nПолучатель Код 0 Рез. поле\nВозврат излишне перечисленных денеж средств на приобретение проездных док. для иностр. граждан,\nГКNo0116100000424000027 от 05.06.24г. УПД 346 от 17.07.24г. Сумма 21879-80 Без налога (НДС)\nНазначение платежа\nПодписи Отметки банка\nМ. П.\nОтметка органа Федерального казначейства о регистрации настоящей заявки\nНомер заявки 788\nОтветственный\nисполнитель\n(должность) (подпись) (расшифровка подписи) (телефон)\n\" \" 20 г."
+  },
+  {
+    "file": "c:\\Users\\Maxim\\Desktop\\rtyhacaton\\dataset\\raw\\121290560352200_акт 187.pdf",
+    "result": {
+      "file": "dataset\\raw\\121290560352200_акт 187.pdf",
+      "document_type": "act",
+      "invoice_number": "187",
+      "invoice_date": "2023-06-09",
+      "contract_number": "35ГК/А-22",
+      "contract_date": "2022-11-25",
+      "supplier_name": "АНО ДПО \"Школа безопасности\"",
+      "buyer_name": "Управление Федеральной службы судебных приставов по Чувашской Республике-Чувашии",
+      "currency": "RUB",
+      "subtotal": 78866.69,
+      "tax": 0.0,
+      "total": 78866.69,
+      "line_items_count": 1,
+      "line_items_preview": [
+        {
+          "description": "Распознанная позиция",
+          "quantity": 1.0,
+          "unit": "шт",
+          "unit_price": 78866.69,
+          "line_total": 78866.69
+        }
+      ],
+      "math_conflicts": [],
+      "requires_review": false,
+      "coverage_score": 7,
+      "core_fields_complete": true,
+      "minimum_required_complete": false,
+      "minimum_field_ratio": 0.83,
+      "service_metadata": {
+        "status": "DONE",
+        "errors": [],
+        "confidence_score": 0.93,
+        "suspicious": false,
+        "suspicious_reasons": [],
+        "missing_required_fields": [
+          "supplier.kpp",
+          "buyer.kpp"
+        ]
+      },
+      "minimum_required_fields": {
+        "document": {
+          "document_type": "act",
+          "document_number": "187",
+          "document_date": "2023-06-09"
+        },
+        "supplier": {
+          "name": "АНО ДПО \"Школа безопасности\"",
+          "inn": "2130148080",
+          "kpp": "нет в файле"
+        },
+        "buyer": {
+          "name": "Управление Федеральной службы судебных приставов по Чувашской Республике-Чувашии",
+          "inn": "2129056035",
+          "kpp": "нет в файле"
+        },
+        "finance": {
+          "subtotal": "78866.69",
+          "tax": "0.00",
+          "total": "78866.69"
+        }
+      }
+    },
+    "raw_head": "Акт № 187 от 09 июня 2023 г.\nАНО ДПО \"Школа безопасности\", ИНН 2130148080, 428012, Чувашская Республика-\nЧувашия, Чебоксары г, Комбинатская ул, дом № 4, р/с 40703810875000000152, в банке\nЧУВАШСКОЕ ОТДЕЛЕНИЕ й8613 ПАО СБЕРБАНК, БИК 049706609, к/с\n3010181030000000060Э\nУправление Федеральной службы судебных приставов по Чувашской\nРеспублике-Чувашии, ИНН 212Э056035, 428038, Чувашская Республика - Чувашия, г.о.\nЗаказчик: город Чебоксары, г Чебоксары, ул Энтузиастов, зд. 34А, казн.счет\n03211643000000011500, в банке ОТДЕЛЕНИЕ-НБ ЧУВАШСКАЯ РЕСПУБЛИКА БАНКА\nРОССИИПУФК по Чувашской Республике, БИК ТОФК 019706900, ЕКС\n4010281094537000008~\nОснование: госконтракт № 35ГК/А-22 от 25.11.2022\nНаименование работ, услуг Кол-во Ед. Цена Сумма\nОказание услуг специальной подготовке судебных приставов по шт 11 266,67 78 866,69\nОУПДС\nИтого: 78 866,69\nБез налога (НДС)\nВсего оказано услуг 1, на сумму 78 866,69 руб.\nСемьдесят восемь тысяч восемьсот шестьдесят шесть рублей 6Э копеек\nВышеперечисленные услуги выполнены полностью и в срок. Заказчик претензий по объему, качеству и\nсрокам оказания услуг не имеет.\nИСПОЛНИТЕЛЬ ЗАКАЗЧИК\nД.,~ Управление Федеральной службы судебных\nДиректор АНО ДИ~ \"ШкбщМев~, ц~ф6 приставов по Чувашской Республике-Чувашии"
+  },
+  {
+    "file": "c:\\Users\\Maxim\\Desktop\\rtyhacaton\\dataset\\raw\\105600286722600_Акт Приставы от 06.04.2026.pdf",
+    "result": {
+      "file": "dataset\\raw\\105600286722600_Акт Приставы от 06.04.2026.pdf",
+      "document_type": "other",
+      "invoice_number": null,
+      "invoice_date": null,
+      "contract_number": null,
+      "contract_date": null,
+      "supplier_name": null,
+      "buyer_name": null,
+      "currency": "RUB",
+      "subtotal": null,
+      "tax": null,
+      "total": null,
+      "line_items_count": 0,
+      "line_items_preview": [],
+      "math_conflicts": [],
+      "requires_review": false,
+      "coverage_score": 1,
+      "core_fields_complete": false,
+      "minimum_required_complete": false,
+      "minimum_field_ratio": 0.08,
+      "service_metadata": {
+        "status": "DONE",
+        "errors": [],
+        "confidence_score": 0.05,
+        "suspicious": true,
+        "suspicious_reasons": [
+          "OCR не извлек достаточно текста",
+          "Заполнено мало обязательных полей"
+        ],
+        "missing_required_fields": [
+          "document.number",
+          "document.date",
+          "supplier.name",
+          "supplier.inn",
+          "supplier.kpp",
+          "buyer.name",
+          "buyer.inn",
+          "buyer.kpp",
+          "finance.subtotal",
+          "finance.tax",
+          "finance.total"
+        ]
+      },
+      "minimum_required_fields": {
+        "document": {
+          "document_type": "other",
+          "document_number": "нет в файле",
+          "document_date": "нет в файле"
+        },
+        "supplier": {
+          "name": "нет в файле",
+          "inn": "нет в файле",
+          "kpp": "нет в файле"
+        },
+        "buyer": {
+          "name": "нет в файле",
+          "inn": "нет в файле",
+          "kpp": "нет в файле"
+        },
+        "finance": {
+          "subtotal": "нет в файле",
+          "tax": "нет в файле",
+          "total": "нет в файле"
+        }
+      }
+    },
+    "raw_head": "OCR fallback produced № text."
+  },
+  {
+    "file": "c:\\Users\\Maxim\\Desktop\\rtyhacaton\\dataset\\raw\\107210096731700_ГК 52-ЗК.pdf",
+    "result": {
+      "file": "dataset\\raw\\107210096731700_ГК 52-ЗК.pdf",
+      "document_type": "other",
+      "invoice_number": null,
+      "invoice_date": null,
+      "contract_number": null,
+      "contract_date": null,
+      "supplier_name": null,
+      "buyer_name": null,
+      "currency": "RUB",
+      "subtotal": null,
+      "tax": null,
+      "total": null,
+      "line_items_count": 0,
+      "line_items_preview": [],
+      "math_conflicts": [],
+      "requires_review": false,
+      "coverage_score": 1,
+      "core_fields_complete": false,
+      "minimum_required_complete": false,
+      "minimum_field_ratio": 0.08,
+      "service_metadata": {
+        "status": "DONE",
+        "errors": [],
+        "confidence_score": 0.05,
+        "suspicious": true,
+        "suspicious_reasons": [
+          "OCR не извлек достаточно текста",
+          "Заполнено мало обязательных полей"
+        ],
+        "missing_required_fields": [
+          "document.number",
+          "document.date",
+          "supplier.name",
+          "supplier.inn",
+          "supplier.kpp",
+          "buyer.name",
+          "buyer.inn",
+          "buyer.kpp",
+          "finance.subtotal",
+          "finance.tax",
+          "finance.total"
+        ]
+      },
+      "minimum_required_fields": {
+        "document": {
+          "document_type": "other",
+          "document_number": "нет в файле",
+          "document_date": "нет в файле"
+        },
+        "supplier": {
+          "name": "нет в файле",
+          "inn": "нет в файле",
+          "kpp": "нет в файле"
+        },
+        "buyer": {
+          "name": "нет в файле",
+          "inn": "нет в файле",
+          "kpp": "нет в файле"
+        },
+        "finance": {
+          "subtotal": "нет в файле",
+          "tax": "нет в файле",
+          "total": "нет в файле"
+        }
+      }
+    },
+    "raw_head": "OCR fallback produced № text."
+  },
+  {
+    "file": "c:\\Users\\Maxim\\Desktop\\rtyhacaton\\dataset\\raw\\131231136982300_Декларация РФ В-Принт.pdf",
+    "result": {
+      "file": "dataset\\raw\\131231136982300_Декларация РФ В-Принт.pdf",
+      "document_type": "invoice",
+      "invoice_number": "30101810600000000681",
+      "invoice_date": null,
+      "contract_number": null,
+      "contract_date": null,
+      "supplier_name": "офис 4",
+      "buyer_name": null,
+      "currency": "RUB",
+      "subtotal": 0.0,
+      "tax": null,
+      "total": 0.0,
+      "line_items_count": 0,
+      "line_items_preview": [],
+      "math_conflicts": [],
+      "requires_review": false,
+      "coverage_score": 4,
+      "core_fields_complete": false,
+      "minimum_required_complete": false,
+      "minimum_field_ratio": 0.58,
+      "service_metadata": {
+        "status": "DONE",
+        "errors": [],
+        "confidence_score": 0.56,
+        "suspicious": true,
+        "suspicious_reasons": [
+          "Заполнено мало обязательных полей"
+        ],
+        "missing_required_fields": [
+          "document.date",
+          "buyer.name",
+          "buyer.inn",
+          "buyer.kpp",
+          "finance.tax"
+        ]
+      },
+      "minimum_required_fields": {
+        "document": {
+          "document_type": "invoice",
+          "document_number": "30101810600000000681",
+          "document_date": "нет в файле"
+        },
+        "supplier": {
+          "name": "офис 4",
+          "inn": "3662168233",
+          "kpp": "366201001"
+        },
+        "buyer": {
+          "name": "нет в файле",
+          "inn": "нет в файле",
+          "kpp": "нет в файле"
+        },
+        "finance": {
+          "subtotal": "0.00",
+          "tax": "нет в файле",
+          "total": "0.00"
+        }
+      }
+    },
+    "raw_head": "394019, г. Воронеж, ул. Еремеева, 22ж, офис 4,\nИНН 3662168233, КПП 366201001\nр/с 40702810213000058776 в Центрально-Черноземный банк ПАО СБЕРБАНК города Воронежа, доп.офис № 0162 кор./счет\n30101810600000000681, БИК 042007681, Т/Факс. 8(473)269-86-40, e-mail: info@winnerprint.ru\nДЕКЛАРАЦИЯ\nо стране происхождения предлагаемых к поставке товаров\nНастоящим, подтверждаем, что страна происхождения всего товара Российская Федерация.\nУчредитель Морковский Виктор Викторович и руководитель Клепиков Георгий Александрович являются\nгражданами Российской Федерации.\nОбщество с ограниченной ответственностью «Виннер-Принт» зарегистрировано в Российской Федерации и\nведет свою деятельность на территории данной страны, что подтверждается Выпиской из ЕГРЮЛ.\nДиректор ООО «Виннер-Принт» _____________________ Клепиков Г. А."
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "file": "dataset\\raw\\114351550722400_Платежное поручение № 788 от 10.10.2024.pdf",
+    "document_type": "other",
+    "invoice_number": "788",
+    "invoice_date": "2024-10-10",
+    "contract_number": "№ 0116100000424000027",
+    "contract_date": null,
+    "supplier_name": null,
+    "buyer_name": null,
+    "currency": "RUB",
+    "subtotal": 0.0,
+    "tax": 0.0,
+    "total": 0.0,
+    "line_items_count": 1,
+    "line_items_preview": [
+      {
+        "description": "ГК№0116100000424000027 от 05.06.24г. УПД 346 от 17.07.24г. Сумма 21879-80 Без налога (НДС)",
+        "quantity": 1.0,
+        "unit": "шт",
+        "unit_price": 0.0,
+        "line_total": 0.0
+      }
+    ],
+    "math_conflicts": [],
+    "requires_review": false,
+    "coverage_score": 5,
+    "core_fields_complete": false,
+    "minimum_required_complete": false,
+    "minimum_field_ratio": 0.83,
+    "service_metadata": {
+      "status": "DONE",
+      "errors": [],
+      "confidence_score": 0.93,
+      "suspicious": false,
+      "suspicious_reasons": [],
+      "missing_required_fields": [
+        "supplier.name",
+        "buyer.name"
+      ]
+    },
+    "minimum_required_fields": {
+      "document": {
+        "document_type": "other",
+        "document_number": "788",
+        "document_date": "2024-10-10"
+      },
+      "supplier": {
+        "name": "нет в файле",
+        "inn": "3123141134",
+        "kpp": "312301001"
+      },
+      "buyer": {
+        "name": "нет в файле",
+        "inn": "3123141134",
+        "kpp": "312301001"
+      },
+      "finance": {
+        "subtotal": "0.00",
+        "tax": "0.00",
+        "total": "0.00"
+      }
+    }
+  },
+  {
+    "file": "dataset\\raw\\121290560352200_акт 187.pdf",
+    "document_type": "invoice",
+    "invoice_number": "йо",
+    "invoice_date": "2023-06-09",
+    "contract_number": "35ГК/А-22",
+    "contract_date": "2022-11-25",
+    "supplier_name": "АНО ДПО \"Школа безопасности\"",
+    "buyer_name": "Республике-Чувашии",
+    "currency": "RUB",
+    "subtotal": 78866.69,
+    "tax": 0.0,
+    "total": 78866.69,
+    "line_items_count": 1,
+    "line_items_preview": [
+      {
+        "description": "Распознанная позиция",
+        "quantity": 1.0,
+        "unit": "шт",
+        "unit_price": 78866.69,
+        "line_total": 78866.69
+      }
+    ],
+    "math_conflicts": [],
+    "requires_review": false,
+    "coverage_score": 7,
+    "core_fields_complete": true,
+    "minimum_required_complete": false,
+    "minimum_field_ratio": 0.83,
+    "service_metadata": {
+      "status": "DONE",
+      "errors": [],
+      "confidence_score": 0.86,
+      "suspicious": true,
+      "suspicious_reasons": [
+        "Номер документа выглядит сомнительно"
+      ],
+      "missing_required_fields": [
+        "supplier.kpp",
+        "buyer.kpp"
+      ]
+    },
+    "minimum_required_fields": {
+      "document": {
+        "document_type": "invoice",
+        "document_number": "йо",
+        "document_date": "2023-06-09"
+      },
+      "supplier": {
+        "name": "АНО ДПО \"Школа безопасности\"",
+        "inn": "2130148080",
+        "kpp": "нет в файле"
+      },
+      "buyer": {
+        "name": "Республике-Чувашии",
+        "inn": "2129056035",
+        "kpp": "нет в файле"
+      },
+      "finance": {
+        "subtotal": "78866.69",
+        "tax": "0.00",
+        "total": "78866.69"
+      }
+    }
+  }
+]

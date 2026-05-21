@@ -1,0 +1,13 @@
+celery==5.4.0
+redis==5.0.7
+requests==2.32.3
+pydantic==2.8.2
+psycopg[binary]==3.2.1
+minio==7.2.8
+PyMuPDF==1.24.9
+Pillow==10.4.0
+numpy==2.1.0
+sentence-transformers==3.0.1
+pgvector==0.3.5
+paddlex==3.0.3
+paddleocr==3.0.3

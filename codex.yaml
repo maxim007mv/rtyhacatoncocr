@@ -1,0 +1,15 @@
+# The exact schema can vary between Codex local builds.
+# This placeholder captures the required intent: expose the frontend and
+# forward every /api request to the Go gateway to avoid CORS during local work.
+proxy:
+  routes:
+    - path_prefix: /api
+      target: http://127.0.0.1:18080
+
+ports:
+  - name: frontend
+    port: 15173
+    visibility: public
+  - name: api-gateway
+    port: 18080
+    visibility: private

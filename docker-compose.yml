@@ -1,0 +1,221 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ocr-postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_HOST_PORT:-15434}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: ocr-rabbitmq
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    ports:
+      - "${RABBITMQ_HOST_PORT:-5673}:5672"
+      - "${RABBITMQ_MANAGEMENT_HOST_PORT:-15673}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: ocr-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_HOST_PORT:-16380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: ocr-minio
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    command: server /data --console-address ":${MINIO_CONSOLE_PORT:-9001}"
+    ports:
+      - "${MINIO_HOST_PORT:-19000}:9000"
+      - "${MINIO_CONSOLE_HOST_PORT:-19001}:${MINIO_CONSOLE_PORT:-9001}"
+    volumes:
+      - minio_data:/data
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: ocr-minio-init
+    depends_on:
+      minio:
+        condition: service_started
+    env_file:
+      - .env
+    volumes:
+      - ./infrastructure/minio_init.sh:/bootstrap/minio_init.sh:ro
+    entrypoint: ["/bin/sh", "/bootstrap/minio_init.sh"]
+    restart: "no"
+
+  ollama:
+    profiles: ["local-ollama"]
+    image: ollama/ollama:latest
+    container_name: ocr-ollama
+    restart: unless-stopped
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: ocr-api-gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      RABBITMQ_HOST: rabbitmq
+      MINIO_ENDPOINT: minio:9000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
+    ports:
+      - "${API_HOST_PORT:-18080}:8080"
+
+  ollama-init:
+    image: curlimages/curl:8.8.0
+    container_name: ocr-ollama-init
+    restart: "no"
+    env_file:
+      - .env
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -eu
+        echo "Waiting for Ollama at ${OLLAMA_BOOTSTRAP_URL:-http://host.docker.internal:11434}..."
+        until curl -fsS "${OLLAMA_BOOTSTRAP_URL:-http://host.docker.internal:11434}/api/tags" >/dev/null; do
+          sleep 5
+        done
+        echo "Pulling model ${OLLAMA_MODEL}..."
+        curl -fsS "${OLLAMA_BOOTSTRAP_URL:-http://host.docker.internal:11434}/api/pull" \
+          -H "Content-Type: application/json" \
+          -d "{\"model\":\"${OLLAMA_MODEL}\",\"stream\":false}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  model-preload:
+    image: ocr-ml-worker:local
+    container_name: ocr-model-preload
+    restart: "no"
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      RABBITMQ_HOST: rabbitmq
+      REDIS_HOST: redis
+      MINIO_ENDPOINT: minio:9000
+      OLLAMA_BASE_URL: ${OLLAMA_BOOTSTRAP_URL:-http://host.docker.internal:11434}
+      HF_HOME: /models/huggingface
+      SENTENCE_TRANSFORMERS_HOME: /models/sentence-transformers
+      XDG_CACHE_HOME: /models/cache
+      PADDLE_HOME: /models/paddle
+      PADDLE_PDX_CACHE_HOME: /models/paddlex
+    volumes:
+      - ml_models:/models
+    command: ["python", "preload_models.py"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      ollama-init:
+        condition: service_completed_successfully
+
+  ml-worker:
+    image: ocr-ml-worker:local
+    build:
+      context: ./ml-worker
+    container_name: ocr-ml-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      RABBITMQ_HOST: rabbitmq
+      REDIS_HOST: redis
+      MINIO_ENDPOINT: minio:9000
+      OLLAMA_BASE_URL: ${OLLAMA_BOOTSTRAP_URL:-http://host.docker.internal:11434}
+      HF_HOME: /models/huggingface
+      SENTENCE_TRANSFORMERS_HOME: /models/sentence-transformers
+      XDG_CACHE_HOME: /models/cache
+      PADDLE_HOME: /models/paddle
+      PADDLE_PDX_CACHE_HOME: /models/paddlex
+    volumes:
+      - ml_models:/models
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
+      ollama-init:
+        condition: service_completed_successfully
+      model-preload:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: ocr-frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      VITE_API_PROXY_TARGET: http://api-gateway:8080
+    depends_on:
+      api-gateway:
+        condition: service_started
+    ports:
+      - "${FRONTEND_HOST_PORT:-15173}:5173"
+
+volumes:
+  postgres_data:
+  minio_data:
+  ollama_data:
+  ml_models:
