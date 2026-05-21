@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude-Style PDF Analyzer</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark">C</div>
+          <div class="brand-copy">
+            <span class="eyebrow">Local workspace</span>
+            <h1>Document analyst</h1>
+          </div>
+        </div>
+        <button id="refreshBtn" class="icon-button" type="button" title="Обновить">↻</button>
+      </div>
+
+      <section class="hero-card fade-in">
+        <p class="hero-kicker">PDF + Ollama</p>
+        <h2>Загружайте документы, извлекайте реквизиты и задавайте вопросы по содержимому.</h2>
+        <label class="upload-button" for="uploadInput">
+          <input id="uploadInput" type="file" accept="application/pdf" hidden>
+          <span>Загрузить PDF</span>
+        </label>
+        <p class="hero-note">Файл попадет в локальное хранилище и сразу появится в библиотеке слева.</p>
+      </section>
+
+      <section class="status-card fade-in">
+        <div class="status-row">
+          <span class="status-label">Состояние моделей</span>
+          <strong id="ollamaStatus" class="status-pill status-idle">checking</strong>
+        </div>
+        <p id="healthText" class="status-text">Проверяю Ollama и alias-модели.</p>
+      </section>
+
+      <section class="library-card fade-in">
+        <div class="library-header">
+          <div>
+            <span class="eyebrow">Library</span>
+            <h2>Документы</h2>
+          </div>
+          <span id="documentCount" class="count-pill">0 docs</span>
+        </div>
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Поиск по имени файла">
+        </div>
+        <div id="documentsList" class="documents-list"></div>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <section class="viewer-pane surface fade-in">
+        <header class="surface-header">
+          <div>
+            <span class="eyebrow">Viewer</span>
+            <h2 id="viewerTitle">Выберите документ</h2>
+          </div>
+          <div class="header-actions">
+            <span id="jobBadge" class="job-badge job-idle">idle</span>
+            <button id="processBtn" class="primary-button" type="button" disabled>Analyze</button>
+          </div>
+        </header>
+
+        <section class="progress-shell">
+          <div class="progress-meta">
+            <span id="progressLabel">Обработка еще не запускалась.</span>
+            <span id="progressPages"></span>
+          </div>
+          <div class="progress-track">
+            <span id="progressFill"></span>
+          </div>
+        </section>
+
+        <div class="viewer-frame-wrap">
+          <iframe id="pdfFrame" class="pdf-frame" title="PDF preview"></iframe>
+        </div>
+      </section>
+
+      <section class="inspector-pane surface fade-in">
+        <header class="surface-header">
+          <div>
+            <span class="eyebrow">Analysis</span>
+            <h2>Результат извлечения</h2>
+          </div>
+          <button id="copyRawBtn" class="secondary-button" type="button" disabled>Copy text</button>
+        </header>
+
+        <div class="inspector-grid">
+          <section class="content-card slide-up">
+            <div class="card-head">
+              <h3>Ключевые поля</h3>
+              <span class="mini-note">С привязкой к страницам</span>
+            </div>
+            <dl id="fieldsGrid" class="fields-grid"></dl>
+          </section>
+
+          <section class="content-card slide-up">
+            <div class="card-head">
+              <h3>Описание</h3>
+              <span class="mini-note">Краткий смысл документа</span>
+            </div>
+            <p id="summaryText" class="summary-text">Пока нет данных.</p>
+            <div id="warningsBox" class="warnings-box hidden"></div>
+          </section>
+
+          <section class="content-card raw-card slide-up">
+            <div class="card-head">
+              <h3>Оцифрованный текст</h3>
+              <span id="rawStats" class="mini-note"></span>
+            </div>
+            <textarea id="rawText" readonly placeholder="После анализа здесь появится полный текст документа."></textarea>
+          </section>
+
+          <section class="content-card chat-card slide-up">
+            <div class="card-head">
+              <h3>Чат по документу</h3>
+              <span class="mini-note">Вопросы к текущему PDF</span>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-form">
+              <textarea id="chatInput" rows="3" placeholder="Например: найди ИНН поставщика и номер акта" disabled></textarea>
+              <button id="chatSendBtn" class="primary-button" type="submit" disabled>Ask</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="documentItemTemplate">
+    <button class="document-item" type="button">
+      <div class="document-main">
+        <span class="document-name"></span>
+        <span class="document-meta"></span>
+      </div>
+      <span class="document-status"></span>
+    </button>
+  </template>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
