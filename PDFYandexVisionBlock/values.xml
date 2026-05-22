@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<toolbox>
+  <category name="Обработка документов">
+    <subcategory name="OCR">
+      <block type="pdf_yandex_vision" name="Распознать PDF (Yandex Vision)" />
+    </subcategory>
+  </category>
+</toolbox>

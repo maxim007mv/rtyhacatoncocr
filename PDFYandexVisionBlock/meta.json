@@ -1,0 +1,7 @@
+{
+  "_mode": "value",
+  "_isInternalLog": true,
+  "name": "pdf_yandex_vision",
+  "displayName": "Распознать PDF (Yandex Vision)",
+  "version": "1.0.0"
+}

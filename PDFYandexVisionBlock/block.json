@@ -1,0 +1,73 @@
+{
+  "type": "pdf_yandex_vision",
+  "name": "Распознать PDF (Yandex Vision)",
+  "color": "#F9A825",
+  "category": "Обработка документов/OCR",
+  "description": "Распознает PDF через Yandex Vision и извлекает реквизиты.",
+  "script": "code.value.py",
+  "inputs": [
+    {
+      "name": "TOKEN",
+      "type": "string",
+      "title": "TOKEN",
+      "required": true
+    },
+    {
+      "name": "FOLDER_ID",
+      "type": "string",
+      "title": "FOLDER_ID",
+      "required": true
+    },
+    {
+      "name": "FILE_PATH",
+      "type": "string",
+      "title": "FILE_PATH",
+      "required": true
+    },
+    {
+      "name": "LANGUAGE",
+      "type": "select",
+      "title": "LANGUAGE",
+      "required": true,
+      "default": "mixed",
+      "options": [
+        {
+          "title": "русский",
+          "value": "ru"
+        },
+        {
+          "title": "английский",
+          "value": "en"
+        },
+        {
+          "title": "смешанный",
+          "value": "mixed"
+        }
+      ]
+    },
+    {
+      "name": "OUTPUT_FORMAT",
+      "type": "select",
+      "title": "OUTPUT_FORMAT",
+      "required": true,
+      "default": "dict",
+      "options": [
+        {
+          "title": "dict",
+          "value": "dict"
+        },
+        {
+          "title": "json",
+          "value": "json"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "RESULT",
+      "type": "any",
+      "title": "RESULT"
+    }
+  ]
+}
